@@ -28,14 +28,14 @@ for r in range(8):
   E[96+i]=v;E[128+i]=150+3*(min(f,7-f)+min(r,7-r))-6
 for i in range(32):E[32+i]=-E[96+31-i];E[i]=-E[128+31-i]
 def ev(B,s,ms):
- t=0
+ t=0;k=0;n=0
  for i,p in enumerate(B):
-  if p:t+=E[(p+2)*32+i]
- n=0
- for p in B:
-  if p:n+=1
+  if p:
+   t+=E[(p+2)*32+i];n+=1
+   if p==2:k+=1
+   if p==-2:k-=1
  t+=t*(24-n)//96
- if n<13:t+=2*(len(ms)-len(gn(B,1-s)))
+ if n<13:t+=2*(len(ms)-len(gn(B,1-s)))+k*20
  return t+3 if s==0 else -t+3
 def jp(B,s,i,p,pa,ca):
  r=[];k=abs(p)==2
@@ -128,7 +128,7 @@ def pa(z):
  f=z.split();b=[0]*32
  for i,ch in enumerate(f[0]):b[i]={'b':1,'B':2,'w':-1,'W':-2}.get(ch,0)
  return b,0 if f[1]=='b' else 1,int(f[2])
-BU=(1000,1000,1000,12000,12000,12000,20000,20000,25000,25000,25000,25000)
+BU=(1000,1000,1000,12000,12000,12000,22000,22000,27000,27000,27000,27000)
 while True:
  g=P("/game",{})
  if g["status"]=="done":break
